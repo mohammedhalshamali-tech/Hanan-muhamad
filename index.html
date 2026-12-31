@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title></title>
+  <style>
+    :root {
+      --bg: #fbf7f4;
+      --card: #ffffff;
+      --ink: #2b2320;
+      --muted: #6e5e57;
+      --rose: #b86b77;
+      --gold: #b69154;
+      --line: #eadfd8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Tahoma, sans-serif;
+      background: linear-gradient(180deg, #fdf8f5 0%, #f5ece6 100%);
+      color: var(--ink);
+      line-height: 1.8;
+      padding: 18px;
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    .hero {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 28px 22px;
+      text-align: center;
+      box-shadow: 0 12px 30px rgba(43, 35, 32, 0.06);
+      margin-bottom: 18px;
+    }
+    .tag {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 999px;
+      background: #f7ecee;
+      color: var(--rose);
+      font-size: 13px;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+    h1 {
+      margin: 6px 0;
+      font-size: 32px;
+      color: var(--ink);
+    }
+    .sub {
+      color: var(--muted);
+      margin: 0 auto 18px;
+      max-width: 520px;
+      font-size: 16px;
+    }
+    .countdown {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px;
+      margin: 18px 0;
+    }
+    .cd-box {
+      background: #fbf7f4;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 10px 6px;
+    }
+    .cd-num { font-size: 22px; font-weight: 700; color: var(--rose); }
+    .cd-lbl { font-size: 12px; color: var(--muted); }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+    .btn {
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-size: 14px;
+      font-weight: 700;
+    }
+    .btn-primary {
+      background: var(--rose);
+      color: #fff;
+    }
+    .btn-gold {
+      background: #f7f1e5;
+      color: #7c5d26;
+      border: 1px solid #e3cfa6;
+    }
+    .story {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 18px;
+      margin-bottom: 14px;
+      box-shadow: 0 8px 22px rgba(43, 35, 32, 0.04);
+    }
+    .story-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .story-num {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+    }
+    .story h2 {
+      margin: 0 0 6px;
+      font-size: 20px;
+    }
+    .story p {
+      margin: 0 0 12px;
+      color: var(--muted);
+      font-size: 15px;
+    }
+    .photo-slot {
+      width: 100%;
+      min-height: 190px;
+      border-radius: 16px;
+      border: 1.5px dashed #d8c6bc;
+      background: #faf5f2;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      text-align: center;
+      padding: 12px;
+    }
+    .photo-slot img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 14px;
+      display: none;
+    }
+    .photo-slot.has-img img { display: block; }
+    .photo-slot.has-img .slot-label { display: none; }
+    .slot-label {
+      color: var(--muted);
+      font-size: 13px;
+    }
+    .slot-bar {
+      margin-top: 10px;
+      display: flex;
+      justify-content: flex-end;
+    }
+    .pick-btn {
+      background: #fff;
+      border: 1px solid var(--line);
+      color: var(--ink);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .letter {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 22px;
+      padding: 22px;
+      margin-top: 18px;
+      text-align: center;
+    }
+    .letter-body {
+      display: none;
+      margin-top: 14px;
+      color: var(--ink);
+      font-size: 16px;
+    }
+    .letter.open .letter-body { display: block; }
+    input[type="file"] { display: none; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <section class="hero">
+      <div class="tag">رأس السنة ٢٠٢٧ • شبيه القمر</div>
+      <h1>شبيه القمر</h1>
+      <p class="sub">
+        إلى معالي قلبي.. حنان. بعد خمس سنين غربة بالعراق، قرب الوقت اللي نرجع فيه على سوريا ونعوّض كل يوم مرّ.
+      </p>
+
+      <div class="countdown" id="countdown">
+        <div class="cd-box"><div class="cd-num" id="d">00</div><div class="cd-lbl">يوم</div></div>
+        <div class="cd-box"><div class="cd-num" id="h">00</div><div class="cd-lbl">ساعة</div></div>
+        <div class="cd-box"><div class="cd-num" id="m">00</div><div class="cd-lbl">دقيقة</div></div>
+        <div class="cd-box"><div class="cd-num" id="s">00</div><div class="cd-lbl">ثانية</div></div>
+      </div>
+
+      <div class="actions">
+        <a class="btn btn-primary" href="https://www.youtube.com/results?search_query=%D8%B1%D8%A7%D8%B4%D8%AF+%D8%A7%D9%84%D9%85%D8%A7%D8%AC%D8%AF+%D9%81%D8%A4%D8%A7%D8%AF+%D8%B9%D8%A8%D8%AF%D8%A7%D9%84%D9%88%D8%A7%D8%AD%D8%AF+%D9%85%D9%84%D9%8A%D9%88%D9%86+%D9%85%D8%B1%D8%A9" target="_blank" rel="noopener">
+          أغنية «مليون مرة»
+        </a>
+        <button class="btn btn-gold" type="button" onclick="toggleLetter()">افتح الرسالة</button>
+      </div>
+    </section>
+
+    <!-- القصة 1 -->
+    <article class="story">
+      <div class="story-head"><span class="story-num">القصة ٠١</span></div>
+      <h2>البداية اللي ما بتنتسى</h2>
+      <p>من أول نظرة وحكي، حسّيت إنو في شي كبير رح يربطنا طول العمر.</p>
+      <div class="photo-slot" id="slot-1">
+        <span class="slot-label">مكان صورة القصة الأولى — اضغط «إضافة صورة» لاختيار صورتك</span>
+        <img id="img-1" alt="صورة القصة الأولى" />
+      </div>
+      <div class="slot-bar">
+        <label class="pick-btn" for="file-1">إضافة صورة</label>
+        <input type="file" id="file-1" accept="image/*" onchange="loadImg(this, 'img-1', 'slot-1')" />
+      </div>
+    </article>
+
+    <!-- القصة 2 -->
+    <article class="story">
+      <div class="story-head"><span class="story-num">القصة ٠٢</span></div>
+      <h2>خمس سنين غربة بالعراق</h2>
+      <p>المسافة كانت تقيلة، بس صوتك كان يخفف عني كل تعب الأيام.</p>
+      <div class="photo-slot" id="slot-2">
+        <span class="slot-label">مكان صورة القصة الثانية — اضغط «إضافة صورة» لاختيار صورتك</span>
+        <img id="img-2" alt="صورة القصة الثانية" />
+      </div>
+      <div class="slot-bar">
+        <label class="pick-btn" for="file-2">إضافة صورة</label>
+        <input type="file" id="file-2" accept="image/*" onchange="loadImg(this, 'img-2', 'slot-2')" />
+      </div>
+    </article>
+
+    <!-- القصة 3 -->
+    <article class="story">
+      <div class="story-head"><span class="story-num">القصة ٠٣</span></div>
+      <h2>الشوق اللي بيكبر</h2>
+      <p>كل تفصيل صغير كان يذكّرني فيكي، حتى بأبسط اللحظات.</p>
+      <div class="photo-slot" id="slot-3">
+        <span class="slot-label">مكان صورة القصة الثالثة — اضغط «إضافة صورة» لاختيار صورتك</span>
+        <img id="img-3" alt="صورة القصة الثالثة" />
+      </div>
+      <div class="slot-bar">
+        <label class="pick-btn" for="file-3">إضافة صورة</label>
+        <input type="file" id="file-3" accept="image/*" onchange="loadImg(this, 'img-3', 'slot-3')" />
+      </div>
+    </article>
+
+    <!-- القصة 4 -->
+    <article class="story">
+      <div class="story-head"><span class="story-num">القصة ٠٤</span></div>
+      <h2>صبرنا سوا</h2>
+      <p>ما انكسرنا قدام الظروف، وضلّينا متمسكين ببعض بكل صدق.</p>
+      <div class="photo-slot" id="slot-4">
+        <span class="slot-label">مكان صورة القصة الرابعة — اضغط «إضافة صورة» لاختيار صورتك</span>
+        <img id="img-4" alt="صورة القصة الرابعة" />
+      </div>
+      <div class="slot-bar">
+        <label class="pick-btn" for="file-4">إضافة صورة</label>
+        <input type="file" id="file-4" accept="image/*" onchange="loadImg(this, 'img-4', 'slot-4')" />
+      </div>
+    </article>
+
+    <!-- القصة 5 -->
+    <article class="story">
+      <div class="story-head"><span class="story-num">القصة ٠٥</span></div>
+      <h2>الرجعة على سوريا وتعويض الأيام</h2>
+      <p>هالسنة غير.. راجعين لحتى نعيش كل شي تأجل، ونبدأ حياة أهدى وأحلى.</p>
+      <div class="photo-slot" id="slot-5">
+        <span class="slot-label">مكان صورة القصة الخامسة — اضغط «إضافة صورة» لاختيار صورتك</span>
+        <img id="img-5" alt="صورة القصة الخامسة" />
+      </div>
+      <div class="slot-bar">
+        <label class="pick-btn" for="file-5">إضافة صورة</label>
+        <input type="file" id="file-5" accept="image/*" onchange="loadImg(this, 'img-5', 'slot-5')" />
+      </div>
+    </article>
+
+    <section class="letter" id="letterBox">
+      <button class="btn btn-primary" type="button" onclick="toggleLetter()">كلمة أخيرة لمعالي قلبي</button>
+      <div class="letter-body">
+        كل عام وإنتِ بخير يا حنان.. الغربة بتخلص، واللي جاي أحلى بكتير. — محمد
+      </div>
+    </section>
+  </div>
+
+  <script>
+    function loadImg(input, imgId, slotId) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = document.getElementById(imgId);
+        img.src = e.target.result;
+        document.getElementById(slotId).classList.add('has-img');
+      };
+      reader.readAsDataURL(file);
+    }
+    function toggleLetter() {
+      document.getElementById('letterBox').classList.toggle('open');
+    }
+    const target = new Date('2027-01-01T00:00:00').getTime();
+    function tick() {
+      const diff = Math.max(0, target - Date.now());
+      const d = Math.floor(diff / 86400000);
+      const h = Math.floor((diff % 86400000) / 3600000);
+      const m = Math.floor((diff % 3600000) / 60000);
+      const s = Math.floor((diff % 60000) / 1000);
+      document.getElementById('d').textContent = String(d).padStart(2, '0');
+      document.getElementById('h').textContent = String(h).padStart(2, '0');
+      document.getElementById('m').textContent = String(m).padStart(2, '0');
+      document.getElementById('s').textContent = String(s).padStart(2, '0');
+    }
+    tick();
+    setInterval(tick, 1000);
+  </script>
+</body>
+</html>
